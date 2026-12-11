@@ -24,6 +24,32 @@ resources:
     type: doc
 ---
 
+<Callout type="warning">
+  **Powering MOVO on and off: read this first**
+ 
+**SSH:** user `movo`, password `Welcome00`
+ 
+| PC    | IP            | Command                 |
+| ----- | ------------- | ----------------------- |
+| movo2 | `10.66.171.1` | `ssh movo@10.66.171.1`  |
+| movo1 | `10.66.171.2` | `ssh movo1` (from movo2) |
+ 
+**Turning on**
+ 
+1. Press the robot's power button.
+2. Wait **5 seconds**, then turn on **movo2**.
+3. MOVO runs its bringup process. This can take **up to 5 minutes**. The robot stands up and homes its arms on its own, so keep the area around the arms clear.
+4. If movo1 doesn't come up (`ping 10.66.171.2` fails), wake it from movo2 by running `wake_movo1`. movo2 also runs this automatically at boot.
+ 
+**Shutting down**
+ 
+1. SSH into **movo1** (`ssh movo1` from movo2) and run `sudo shutdown -h now`.
+2. Do the same on **movo2**: `sudo shutdown -h now`.
+3. Once the **blue light on movo2 is off**, press the robot's power button.
+ 
+Never cut power while the PCs are still running. Hard power cuts have corrupted movo1's disk before.
+</Callout>
+
 ### Executive summary
 
 **Kinova MOVO** — Mobile Manipulation Platform
